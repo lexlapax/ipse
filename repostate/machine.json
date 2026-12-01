@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "repo": "ipse",
+  "extends": "cluster:engineering@1",
+  "about": "Workflow statechart for Ipse (public Apache-2.0 Elixir/OTP + Rust local AI harness; enforces docs checks, dependency inventory discipline, and milestone delivery gates).",
+  "policy": {
+    "visibility": "public",
+    "privacy": "general",
+    "worktree_required": false,
+    "default_branch": "main",
+    "attribution_scan": true
+  },
+  "guards": {
+    "checks": [
+      "elixir dev/check-docs.exs",
+      "python3 repostate/repostate.py verify"
+    ],
+    "forbidden_public_patterns": [
+      "(?!example\\.ts\\.net)[a-z0-9-]+\\.[a-z0-9-]+\\.ts\\.net",
+      "-----BEGIN (OPENSSH|RSA|EC|PRIVATE) KEY-----"
+    ],
+    "default_approval_scope": "push"
+  },
+  "states": {
+    "unstarted": {
+      "read": [
+        "AGENTS.md",
+        "repostate/context-map.md",
+        "docs/plan.md",
+        "docs/index.md"
+      ]
+    }
+  }
+}

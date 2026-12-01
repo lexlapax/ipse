@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "about": "Sub-workflow for Ipse milestone or sub-goal delivery: pin active scope in docs/plan.md -> implement & inventory any dependencies -> pass source baseline (./dev/build.sh, mix format --check-formatted, mix compile --warnings-as-errors, mix test, ./bin/ipse demo) -> whole-document editorial review & elixir dev/check-docs.exs -> done.",
+  "guards": {
+    "checks": [
+      "elixir dev/check-docs.exs",
+      "python3 repostate/repostate.py verify"
+    ]
+  },
+  "initial": "scope_pinned",
+  "states": {
+    "scope_pinned": {
+      "read": [
+        "AGENTS.md",
+        "docs/plan.md",
+        "docs/developer/dependencies.md"
+      ],
+      "on": {
+        "IMPLEMENTATION_READY": { "target": "baseline_checking", "actions": ["record_context"] },
+        "PAUSE": { "target": "paused", "actions": ["record_context"] }
+      }
+    },
+    "baseline_checking": {
+      "on": {
+        "SOURCE_BASELINE_PASSED": { "target": "docs_editorial_review", "actions": ["record_context"] },
+        "BASELINE_FAILED": "scope_pinned"
+      }
+    },
+    "docs_editorial_review": {
+      "read": [
+        "docs/index.md"
+      ],
+      "on": {
+        "CHECK_DOCS": [
+          { "guard": "run_checks_and_record_receipt", "target": "done" },
+          { "target": "docs_editorial_review" }
+        ],
+        "EDIT": "scope_pinned"
+      }
+    },
+    "paused": {
+      "pause": true,
+      "on": {
+        "RESUME": "scope_pinned"
+      }
+    },
+    "done": {
+      "terminal": true,
+      "on": {
+        "NEW_MILESTONE": { "target": "scope_pinned", "actions": ["clear_runtime_context"] }
+      }
+    }
+  }
+}

@@ -14,3 +14,4 @@
 .env
 /dist/
 erl_crash.dump
+repostate/.runtime/

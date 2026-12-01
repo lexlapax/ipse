@@ -1,0 +1,16 @@
+# Transition snapshot for ipse (cluster: engineering)
+initial: scope_pinned
+
+[baseline_checking]
+  BASELINE_FAILED: -> scope_pinned
+  SOURCE_BASELINE_PASSED: -> docs_editorial_review / record_context
+[docs_editorial_review]
+  CHECK_DOCS: [run_checks_and_record_receipt] -> done | -> docs_editorial_review
+  EDIT: -> scope_pinned
+[done] [terminal]
+  NEW_MILESTONE: -> scope_pinned / clear_runtime_context
+[paused]
+  RESUME: -> scope_pinned
+[scope_pinned]
+  IMPLEMENTATION_READY: -> baseline_checking / record_context
+  PAUSE: -> paused / record_context

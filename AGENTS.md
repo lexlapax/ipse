@@ -56,6 +56,7 @@ repository conventions rather than a second milestone ledger.
 
 ## Start here
 
+- [repostate/context-map.md](repostate/context-map.md): structural map; run `python3 repostate/repostate.py status` (self-contained optional workflow helper; see [dependencies](docs/developer/dependencies.md)).
 - [README.md](README.md): current behavior and usage.
 - [docs/index.md](docs/index.md): documentation map and audience ownership.
 - [docs/operator/index.md](docs/operator/index.md): user manual and task paths.
